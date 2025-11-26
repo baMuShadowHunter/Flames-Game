@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaMu Flames</title>
+    <style>
+        body {
+            background-color: rgba(0, 96, 180, 0.212);
+            /* text-align: center; */
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .Wholecontainer {
+            background-color: rgba(0, 96, 180, 0.767);
+            display: flex;
+            flex-direction: column;
+            padding: 1%;
+            width: 80%;
+            border-radius: 23px;
+            /* align-items: center; */
+            margin: auto;
+            margin-top: 10%;
+        }
+
+        .container {
+            /* background-color: rgb(138, 138, 138); */
+            /* height: 100%; */
+            width: 80%;
+            display: flex;
+            margin: auto;
+            justify-content: space-around;
+            /* margin-top: 10%; */
+            padding: 10%;
+            padding: 1%;
+        }
+
+        .input {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input2 {
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 1%;
+            /* padding-left: 72px; */
+            height: 30px;
+            border-radius: 10px;
+            border: none;
+            width: 487px;
+            outline: none;
+        }
+
+        .h1 {
+            margin: auto;
+            width: 10%;
+            margin-right: 19%;
+        }
+
+        .button {
+            margin-top: 5%;
+            /* margin-left: 32%; */
+        }
+        .btn-section{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+           
+        }
+        a{
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn1 {
+            width: 120%;
+            height: 45px;
+            border-radius: 10px;
+            border: none;
+            background-color: rgba(0, 96, 180, 0.85);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            /* box-shadow: 0 4px 10px rgba(0, 96, 180, 0.35); */
+            transition: 0.25s ease;
+            box-shadow: 0px 0px 2px white;
+        }
+
+        .btn1:hover {
+            background-color: rgba(0, 96, 180, 1);
+            box-shadow: 0 6px 14px rgba(0, 96, 180, 0.45);
+        }
+
+        .btn1:active {
+            transform: scale(0.97);
+        }
+
+
+        /* --------------------------- */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup {
+            width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .result-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #icon-enemy {
+            width: 250px;
+        }
+
+        .result-icon {
+            width: 80px;
+            margin-top: 10px;
+            /* right: 10%; */
+            margin: 0 auto;
+        }
+
+
+
+        /* --------------------- */
+        .gender-icon {
+            width: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="Wholecontainer">
+        <div class="container">
+            <div class="h1">
+                <h1 style="color: white;">Flames Calculator</h1>
+            </div>
+            <hr>
+            <div class="inputs">
+                <div class="input">
+                    <label for="text-box-1" style="color: white;">Your Name </label><br>
+                    <input type="text" name="text" id="text-box-1" placeholder="Your Name..." required>
+                </div>
+                <div class="input input2">
+                    <label for="text-box-2" style="color: white;"> Your Partner's Name </label><br>
+                    <input type="text" name="text" id="text-box-2" placeholder="Your Partner's Name..." required>
+                </div>
+                <div class="btn-section">
+                    <div class="button"><button class="btn1" id="btns" onclick="flames()">Calculator</button></div>
+                    <div class="button"><button class="btn1" id="btns" onclick="refresh()">Refresh</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="popup">
+            <span class="close-btn" onclick="closePopup()">✖</span>
+
+            <h2 id="result-heading"></h2>
+            <!-- Sisters -->
+            <img src="Assets/sibling.png" class="result-icon" id="icon-sister">
+            <!--Friends  -->
+            <img src="Assets/friend.png" class="result-icon" id="icon-friends">
+            <!-- Love -->
+            <img src="Assets/orphan.png" class="result-icon" id="icon-love">
+            <!-- Affection -->
+            <img src="Assets/love-and-romance.png" class="result-icon" id="icon-affection">
+            <!-- Marriage -->
+            <img src="Assets/wedding-couple.png" class="result-icon" id="icon-marriage">
+            <!-- Enemy -->
+            <img src="Assets/girl.png" class="result-icon" id="icon-enemy">
+            <div class="result-title" id="result-text"></div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
